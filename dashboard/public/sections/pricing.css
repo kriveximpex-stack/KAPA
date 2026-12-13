@@ -1,0 +1,25 @@
+/* sections/pricing.css – Product Pricing editor. */
+.pricing-switch-row { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pricing-switch-row:last-of-type { border-bottom: 0; }
+.pricing-switch-row .switch { flex: none; margin-top: 2px; }
+.pricing-switch-row .help { margin-top: 2px; }
+.pricing-summary { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; font-weight: 600; font-size: .9rem; }
+.pricing-toolbar { flex-wrap: wrap; }
+.pricing-bulk { margin: 0 0 8px; align-items: center; }
+.pricing-bulk-moq-wrap { display: inline-flex; gap: 6px; align-items: center; }
+.pricing-bulk-moq { width: 90px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.pricing-table td { vertical-align: top; }
+.pricing-table tr.no-price td:first-child strong { color: var(--muted); font-weight: 600; }
+.pricing-sku { display: block; font-size: .78rem; }
+.pricing-money { display: flex; align-items: center; gap: 4px; }
+.pricing-table input { width: 120px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.pricing-table td:nth-child(3) input { width: 80px; }
+.pricing-table input[aria-invalid="true"], .pricing-bulk-moq[aria-invalid="true"] { border-color: var(--danger); outline: 2px solid #fecaca; }
+.pricing-table .field-error { display: block; max-width: 220px; margin-top: 4px; }
+.pricing-toggle { text-align: center; }
+.pricing-table .switch:disabled { opacity: .35; cursor: not-allowed; }
+@media (max-width: 800px) {
+  .pricing-switch-row .switch { min-width: 44px; min-height: 26px; }
+  .pricing-table input, .pricing-bulk-moq { font-size: 16px; min-height: 44px; }
+  .pricing-bulk .btn { flex: 1 1 auto; }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dashboard/backups/
+dashboard/private/
+coverage/
+*.log
+.clasprc.json
+credentials*.json
+token*.json

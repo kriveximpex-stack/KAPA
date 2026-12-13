@@ -1,0 +1,23 @@
+{
+  "name": "stationery-b2b",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stationery B2B storefront, admin dashboard and Google Workspace (Sheets/Drive via Apps Script) gateway",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env dashboard/server.js",
+    "demo": "node tests/support/demo.js",
+    "test": "node --test tests/*.test.js",
+    "test:ux": "node --test --test-concurrency=1 tests/ux/*.test.js",
+    "test:all": "npm test && npm run test:ux"
+  },
+  "dependencies": {
+    "google-auth-library": "^10.5.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.0"
+  }
+}

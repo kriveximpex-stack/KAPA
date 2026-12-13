@@ -1,0 +1,34 @@
+/* sections/attachments.css – Attachments section (customer files). */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#attachments-root .small { font-size: .8rem; }
+.att-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 12px; border-radius: 8px; background: #eef2ff; }
+.att-notice { border: 1px solid #f59e0b; background: #fffbeb; color: #78350f; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+.att-notice p { margin: 0; }
+.att-table td { vertical-align: top; }
+.att-name { overflow-wrap: anywhere; max-width: 260px; }
+.att-actions { white-space: nowrap; }
+.att-actions .btn { margin: 0 4px 4px 0; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--primary, #1d4ed8); text-decoration: underline; cursor: pointer; font: inherit; text-align: left; overflow-wrap: anywhere; min-height: 32px; }
+.chip-status.att-complete { background: #dcfce7; color: #166534; }
+.chip-status.att-failed { background: #fee2e2; color: #991b1b; }
+.chip-status.att-uploading { background: #fef9c3; color: #854d0e; }
+.att-pager { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+.att-pager:empty { display: none; }
+.att-card { width: min(960px, 100%); }
+.att-view { padding: 12px; overflow: auto; display: flex; justify-content: center; background: #f8fafc; min-height: 200px; }
+.att-img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+.att-pdf { width: 100%; height: 70vh; border: 0; background: #fff; }
+.att-card footer { flex-wrap: wrap; }
+.att-card footer .muted { margin-right: auto; }
+@media (max-width: 800px) {
+  .att-table thead { display: none; }
+  .att-table, .att-table tbody, .att-table tr, .att-table td { display: block; width: 100%; }
+  .att-table tr { border: 1px solid var(--line, #e2e8f0); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+  .att-table td { border: 0; padding: 4px 0; max-width: none; }
+  .att-table td[data-label]::before { content: attr(data-label) ': '; font-weight: 600; color: var(--muted, #64748b); }
+  .att-table td.empty::before { content: none; }
+  .att-actions .btn, .link-btn { min-height: 44px; }
+  .att-actions .btn { display: inline-flex; align-items: center; }
+  .att-pdf { height: 60vh; }
+}
+.att-search-label { font-weight: 600; align-self: center; }

@@ -1,0 +1,29 @@
+{
+  "companyName": "Apex Stationery Imports",
+  "tagline": "Bulk stationery & office supplies, imported and delivered across India",
+  "aboutText": "We source quality stationery directly from trusted manufacturers and supply distributors, retailers, schools and corporates at wholesale prices. Every shipment is quality-checked, and we handle import, customs and delivery so you don't have to.",
+  "email": "sales@example.com",
+  "phone": "+91 98765 43210",
+  "whatsapp": "919876543210",
+  "address": "Unit 12, Industrial Estate, Pune, Maharashtra 411001",
+  "gstin": "",
+  "highlights": [
+    {
+      "title": "Direct from manufacturers",
+      "text": "No middlemen, so you get better pricing on bulk orders."
+    },
+    {
+      "title": "Low MOQs",
+      "text": "Flexible minimum order quantities for growing businesses."
+    },
+    {
+      "title": "Custom branding",
+      "text": "Private label and logo printing on selected products."
+    },
+    {
+      "title": "Pan-India delivery",
+      "text": "Reliable logistics partners and shipment tracking."
+    }
+  ],
+  "footerNote": "Prices are shared on request. All product images are for reference."
+}

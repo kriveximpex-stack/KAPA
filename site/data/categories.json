@@ -1,0 +1,26 @@
+[
+  {
+    "id": "writing",
+    "name": "Writing Instruments",
+    "description": "Ball pens, gel pens, markers and highlighters",
+    "image": "assets/images/cat-writing.svg"
+  },
+  {
+    "id": "paper",
+    "name": "Paper & Notebooks",
+    "description": "Notebooks, copier paper, sticky notes and pads",
+    "image": "assets/images/cat-paper.svg"
+  },
+  {
+    "id": "office",
+    "name": "Office Supplies",
+    "description": "Staplers, files, folders, clips and desk organisers",
+    "image": "assets/images/cat-office.svg"
+  },
+  {
+    "id": "art",
+    "name": "Art & Craft",
+    "description": "Colour pencils, crayons, paints and craft kits",
+    "image": "assets/images/cat-art.svg"
+  }
+]

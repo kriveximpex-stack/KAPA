@@ -1,0 +1,23 @@
+/* pricing.css – optional product prices and the enquiry estimate (uses theme variables from style.css). */
+.price-slot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 6px 0 0; min-width: 0; }
+.price-slot[hidden], .price-slot:empty { display: none; }
+.price-amount { font-weight: 700; font-size: 1.05rem; color: var(--ink); white-space: nowrap; }
+.price-unit { font-weight: 600; font-size: .8rem; color: var(--muted); }
+.price-moq { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line); color: var(--text); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.price-request { font-size: .88rem; font-weight: 600; color: var(--muted); }
+.price-slot-lg { margin: 4px 0 14px; }
+.price-slot-lg .price-amount { font-size: 1.35rem; }
+
+/* Enquiry drawer: per-line estimate, MOQ hint and total */
+.enq-row small.enq-price { color: var(--ink); font-weight: 600; font-size: .85rem; margin-top: 2px; }
+.enq-row small.enq-moq-hint { color: #92400e; font-size: .82rem; margin-top: 2px; }
+.enquiry-estimate { padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg-alt); }
+.enquiry-estimate[hidden] { display: none; }
+.est-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; color: var(--ink); font-weight: 600; }
+.est-total strong { font-size: 1.2rem; }
+.est-note { margin: 4px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+
+/* Phones: price units, MOQ pills and estimate notes stay at least 14px (tests/ux/layout.test.js). */
+@media (max-width: 860px) {
+  .price-unit, .price-moq, .est-note, .enq-row small.enq-price, .enq-row small.enq-moq-hint { font-size: .875rem; }
+}

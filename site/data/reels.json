@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "heading": "Watch our products in action",
+  "description": "Short videos of our stationery range – see the quality, colours and packaging before you order.",
+  "visibleCount": 8,
+  "columns": {
+    "desktop": 4,
+    "tablet": 3,
+    "mobile": 2
+  },
+  "items": []
+}

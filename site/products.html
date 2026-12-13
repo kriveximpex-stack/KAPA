@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Wholesale Stationery Imports</title>
+  <meta name="description" content="Wholesale imported stationery and office supplies for distributors, retailers, schools and corporates.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/enquiry.css">
+  <link rel="stylesheet" href="assets/css/pricing.css">
+  <!-- Published from Dashboard → Theme Settings. Loaded last so theme variables override defaults. -->
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body data-page="products">
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="assets/images/favicon.svg" alt="" width="34" height="34"><span data-bind="companyName">Company</span></a>
+      <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <button class="enquiry-btn" data-open-enquiry>Enquiry list <span class="badge" id="enquiry-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-head">
+        <h1>Product catalogue</h1>
+        <p class="muted">Bulk pricing on request. Add items to your enquiry list and send them to us in one go.</p>
+      </div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search by name, SKU or description…" aria-label="Search products by name, SKU or description">
+        <div class="chips" id="chips"></div>
+      </div>
+      <p class="muted" id="result-count"></p>
+      <div class="grid product-grid" id="product-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><strong data-bind="companyName"></strong><p data-bind="tagline"></p></div>
+      <div><strong>Contact</strong><p><a data-bind-href="mailto" data-bind="email"></a><br><a data-bind-href="tel" data-bind="phone"></a></p></div>
+      <div><strong>Address</strong><p data-bind="address"></p><p class="muted" data-bind="gstinLabel"></p></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> <span data-bind="companyName"></span></span><span class="muted" data-bind="footerNote"></span></div>
+  </footer>
+
+  <aside class="drawer" id="enquiry-drawer" role="dialog" aria-modal="true" aria-labelledby="enquiry-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head"><h3 id="enquiry-title">Your enquiry list</h3><button class="icon-btn drawer-close" type="button" data-close-enquiry aria-label="Close enquiry list">✕</button></div>
+      <div id="enquiry-items" class="enquiry-items"></div>
+      <p id="enquiry-qty-live" class="visually-hidden" aria-live="polite"></p>
+      <div id="enquiry-estimate" class="enquiry-estimate" hidden aria-live="polite"></div>
+      <form class="drawer-form" id="enquiry-form" novalidate>
+        <h4 class="drawer-subhead">Your details</h4>
+        <p class="ef-note">Fields marked <span class="ef-req" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.<span id="ef-contact-note"> Give an email address or mobile number so we can reply.</span></p>
+        <div id="enquiry-error-summary" class="enquiry-error-summary" role="alert" tabindex="-1" hidden></div>
+        <div id="enquiry-fields" class="enquiry-fields"></div>
+        <label class="enquiry-trap" aria-hidden="true">Website<input id="enq-website" data-honeypot tabindex="-1" autocomplete="off"></label>
+        <button class="btn" id="submit-enquiry" type="submit" disabled>Submit enquiry</button>
+        <p id="submission-status" class="submission-status" role="status" aria-live="polite"></p>
+        <div class="drawer-actions">
+          <button class="btn btn-wa" id="send-wa" type="button">Send on WhatsApp</button>
+          <button class="btn btn-outline" id="send-mail" type="button">Send by email</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" aria-hidden="true"><div class="modal-card" id="product-modal-body"></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/enquiry.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site-settings.js" defer></script>
+  <script src="assets/js/uploads.js" defer></script>
+  <script src="assets/js/pricing.js" defer></script>
+</body>
+</html>

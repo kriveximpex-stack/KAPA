@@ -1,0 +1,29 @@
+[
+  {
+    "id": "s-1",
+    "title": "Wholesale stationery, imported for you",
+    "subtitle": "Source pens, paper and office supplies at bulk prices with dependable delivery.",
+    "image": "assets/images/slide-1.svg",
+    "ctaText": "Browse products",
+    "ctaLink": "products.html",
+    "active": true
+  },
+  {
+    "id": "s-2",
+    "title": "New arrivals: Japanese highlighters",
+    "subtitle": "Premium anti-smudge ink, now available in bulk cartons.",
+    "image": "assets/images/slide-2.svg",
+    "ctaText": "View writing range",
+    "ctaLink": "products.html?cat=writing",
+    "active": true
+  },
+  {
+    "id": "s-3",
+    "title": "Your logo, our products",
+    "subtitle": "Private labelling for distributors and corporate gifting.",
+    "image": "assets/images/slide-3.svg",
+    "ctaText": "Request a quote",
+    "ctaLink": "#contact",
+    "active": true
+  }
+]

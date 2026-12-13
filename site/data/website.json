@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "categories": true,
+    "featured": true,
+    "reels": true,
+    "about": true,
+    "contact": true
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "link": ""
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "cta": {
+    "heading": "",
+    "text": ""
+  },
+  "catalogueIntro": ""
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Dashboard (local)</title>
+  <link rel="icon" href="/preview/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="sections/reels.css">
+  <link rel="stylesheet" href="sections/form-settings.css">
+  <link rel="stylesheet" href="sections/attachments.css">
+  <link rel="stylesheet" href="sections/theme.css">
+  <link rel="stylesheet" href="sections/enquiries.css">
+  <link rel="stylesheet" href="sections/overview.css">
+  <link rel="stylesheet" href="sections/pricing.css">
+  <link rel="stylesheet" href="sections/quotations.css">
+</head>
+<body>
+  <button class="nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">📦 Site Dashboard<small>Local only · not published</small></div>
+    <nav id="tabs" aria-label="Dashboard sections">
+      <button data-tab="overview" class="active">📊 Overview</button>
+      <p class="nav-group">Customers</p>
+      <button data-tab="enquiries">📨 Enquiries</button>
+      <button data-tab="quotations">🧾 Quotations</button>
+      <button data-tab="attachments">📎 Attachments</button>
+      <p class="nav-group">Catalogue</p>
+      <button data-tab="products">🛒 Products</button>
+      <button data-tab="categories">🗂️ Categories</button>
+      <button data-tab="pricing">💰 Product Pricing</button>
+      <p class="nav-group">Website</p>
+      <button data-tab="carousel">🖼️ Homepage carousel</button>
+      <button data-tab="reels">🎬 Instagram Reels Collection</button>
+      <button data-tab="form-settings">📝 Enquiry Form Settings</button>
+      <button data-tab="theme">🎨 Theme Settings</button>
+      <button data-tab="website">🧭 Website Settings</button>
+      <button data-tab="settings">⚙️ Company details</button>
+      <p class="nav-group">System</p>
+      <button data-tab="integrations">🔗 Integrations</button>
+      <button data-tab="publish">🚀 Publish to GitHub <span id="pending" class="pill" hidden></span></button>
+    </nav>
+    <div class="account"><small id="admin-account"></small><button class="btn sm" id="logout">Sign out</button></div>
+    <a class="preview-link" href="/preview/" target="_blank" rel="noopener">↗ Preview website</a>
+  </aside>
+
+  <main class="main" id="main">
+    <div id="auth-banner" class="banner" hidden></div>
+    <section data-panel="overview">
+      <header class="panel-head"><div><h1>Overview</h1><p class="muted">Your enquiries, quotations and website at a glance.</p></div></header>
+      <div id="overview-root"></div>
+    </section>
+    <section data-panel="quotations" hidden><div id="quotations-root"></div></section>
+    <section data-panel="attachments" hidden><div id="attachments-root"></div></section>
+    <section data-panel="pricing" hidden><div id="pricing-root"></div></section>
+    <section data-panel="reels" hidden><div id="reels-root"></div></section>
+    <section data-panel="form-settings" hidden><div id="form-settings-root"></div></section>
+    <section data-panel="theme" hidden><div id="theme-root"></div></section>
+    <section data-panel="website" hidden><div id="website-root"></div></section>
+    <section data-panel="enquiries" hidden><div id="enquiries-root"></div></section>
+    <section data-panel="integrations" hidden>
+      <header class="panel-head"><div><h1>Integrations</h1><p class="muted">Connection status for Google Sheets and private Drive storage.</p></div></header>
+      <div class="card"><p id="integrations-status" role="status"></p><div class="row"><button class="btn primary" id="check-sheets">Verify Sheets connection</button><button class="btn" id="upgrade-sheets" hidden>Upgrade sheet structure</button></div></div>
+      <form id="integration-form" class="card form-grid"><label class="field full">Public enquiry API address<input id="integration-origin" type="url" placeholder="Leave blank when website and dashboard share a server"><small>This address is public. Enter only the API origin, with no path or credentials.</small></label><div><button class="btn" type="submit">Save API address</button></div></form>
+      <p class="muted">Private credentials are configured on the server. This dashboard never displays tokens or private spreadsheet links.</p>
+    </section>
+    <!-- Products -->
+    <section data-panel="products" hidden>
+      <header class="panel-head">
+        <div><h1>Products</h1><p class="muted">Add, edit or hide product listings. Changes are saved locally right away.</p></div>
+        <button class="btn primary" data-new="products">+ Add product</button>
+      </header>
+      <div class="toolbar">
+        <input type="search" id="product-search" placeholder="Search products…" aria-label="Search products">
+        <select id="product-cat-filter" aria-label="Filter by category"><option value="">All categories</option></select>
+      </div>
+      <div class="table-wrap"><table class="list" id="products-table"></table></div>
+    </section>
+
+    <!-- Categories -->
+    <section data-panel="categories" hidden>
+      <header class="panel-head">
+        <div><h1>Categories</h1><p class="muted">Categories appear on the homepage and as filters in the catalogue.</p></div>
+        <button class="btn primary" data-new="categories">+ Add category</button>
+      </header>
+      <div class="table-wrap"><table class="list" id="categories-table"></table></div>
+    </section>
+
+    <!-- Carousel -->
+    <section data-panel="carousel" hidden>
+      <header class="panel-head">
+        <div><h1>Homepage carousel</h1><p class="muted">Use wide images (about 1600 × 700 px). Use the arrows to change the order.</p></div>
+        <button class="btn primary" data-new="carousel">+ Add slide</button>
+      </header>
+      <div class="table-wrap"><table class="list" id="carousel-table"></table></div>
+    </section>
+
+    <!-- Settings -->
+    <section data-panel="settings" hidden>
+      <header class="panel-head">
+        <div><h1>Company details</h1><p class="muted">Shown in the header, footer, About section and enquiry messages.</p></div>
+      </header>
+      <form id="settings-form" class="card form-grid"></form>
+    </section>
+
+    <!-- Publish -->
+    <section data-panel="publish" hidden>
+      <header class="panel-head">
+        <div><h1>Publish to GitHub</h1><p class="muted">Commits and pushes only the <code>site</code> folder. The dashboard is never pushed.</p></div>
+      </header>
+      <div class="card" id="git-status">Checking repository…</div>
+      <div class="card publish-box">
+        <label>Describe this update (commit message)
+          <input id="commit-msg" placeholder="e.g. Added 5 new notebooks, updated Diwali banner">
+        </label>
+        <div class="row">
+          <button class="btn primary" id="publish-btn">🚀 Commit &amp; push</button>
+          <button class="btn" id="refresh-git">Refresh status</button>
+          <button class="btn" id="cleanup-btn" title="Delete uploaded images that are no longer used anywhere">🧹 Remove unused images</button>
+        </div>
+        <pre id="publish-log" hidden></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editor modal -->
+  <div class="modal" id="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title" hidden>
+    <form class="modal-card" id="editor-form">
+      <header><h2 id="editor-title">Edit</h2><button type="button" class="x" data-close aria-label="Close without saving">✕</button></header>
+      <div class="form-grid" id="editor-fields"></div>
+      <footer>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </footer>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="auth-client.js"></script>
+  <script src="ui.js"></script>
+  <script src="admin.js"></script>
+  <script src="phase2.js"></script>
+  <!-- Feature sections: each owns its panel root and listens for the "admin:tab" event. -->
+  <script src="sections/overview.js" defer></script>
+  <script src="sections/enquiries.js" defer></script>
+  <script src="sections/attachments.js" defer></script>
+  <script src="sections/form-settings.js" defer></script>
+  <script src="sections/reels.js" defer></script>
+  <script src="sections/theme.js" defer></script>
+  <script src="sections/website.js" defer></script>
+  <script src="sections/pricing.js" defer></script>
+  <script src="sections/quotations.js" defer></script>
+</body>
+</html>

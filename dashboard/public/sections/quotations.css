@@ -1,0 +1,81 @@
+/* sections/quotations.css – Quotations list, editor, printable preview and print stylesheet. */
+.qt-block { display: block; }
+.qt-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qt-req { color: var(--danger); }
+.qt-back { margin-bottom: 8px; }
+.qt-more { margin-top: 12px; }
+.qt-expired { color: #92400e; font-size: .78rem; margin-top: 4px; }
+.chip-status.qt-draft { background: #e2e8f0; color: #334155; }
+.chip-status.qt-sent { background: #dbeafe; color: #1e40af; }
+.chip-status.qt-accepted { background: #dcfce7; color: #166534; }
+.chip-status.qt-rejected { background: #fee2e2; color: #991b1b; }
+.chip-status.qt-expired { background: #fef3c7; color: #92400e; }
+.qt-split { margin-bottom: 16px; }
+.qt-split > .card { margin-bottom: 0; }
+.qt-items td { vertical-align: top; }
+.qt-items input, .qt-items select, .qt-pair input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+.qt-product { min-width: 220px; }
+.qt-product select, .qt-product input { display: block; width: 100%; }
+.qt-product select { margin-bottom: 6px; }
+.qt-qty { width: 80px; }
+.qt-price { width: 110px; }
+.qt-items input[aria-invalid="true"], .qt-pair input[aria-invalid="true"] { border-color: var(--danger); outline: 2px solid #fecaca; }
+.qt-add { margin-top: 12px; }
+.qt-pair { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.qt-pair input:first-child { flex: 1 1 160px; min-width: 0; }
+.qt-pair .field-error { flex-basis: 100%; }
+.qt-subhead { margin-top: 20px; }
+.qt-totals-table { width: 100%; border-collapse: collapse; }
+.qt-totals-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.qt-grand td { font-weight: 700; font-size: 1.1rem; border-top: 2px solid var(--ink); border-bottom: 0; }
+.qt-actions { position: sticky; bottom: 0; background: var(--bg, #f8fafc); padding: 10px 0; z-index: 5; }
+.qt-logo-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qt-logo-box img { max-height: 60px; max-width: 180px; border: 1px solid var(--line); border-radius: 6px; padding: 4px; background: #fff; }
+.qt-file { position: relative; overflow: hidden; }
+.qt-file-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.qt-file:focus-within { outline: 2px solid #bfdbfe; }
+
+/* Printable quotation */
+.quote-doc { background: #fff; color: #1f2937; border: 1px solid var(--line); border-radius: 8px; padding: 28px; max-width: 860px; margin: 0 auto; font-size: .9rem; overflow-x: auto; }
+.qd-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.qd-head h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.qd-meta { text-align: right; }
+.qd-logo { max-height: 60px; max-width: 180px; margin-bottom: 6px; }
+.qd-party { margin-bottom: 16px; }
+.qd-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; margin-bottom: 2px; }
+.qd-items, .qd-totals { width: 100%; border-collapse: collapse; }
+.qd-items th { background: #f3f4f6; text-align: left; padding: 8px; border-bottom: 1px solid #d1d5db; }
+.qd-items th.qt-num { text-align: right; }
+.qd-items td { padding: 8px; border-bottom: 1px solid #e5e7eb; }
+.qd-totals { width: min(360px, 100%); margin: 10px 0 0 auto; }
+.qd-totals td { padding: 5px 8px; }
+.qd-pre { white-space: pre-wrap; margin: 0; }
+.quote-doc h3 { font-size: .95rem; margin: 18px 0 4px; }
+.qd-foot { margin-top: 18px; font-size: .8rem; }
+
+@media (max-width: 800px) {
+  .qt-items input, .qt-items select, .qt-pair input { font-size: 16px; min-height: 44px; }
+  .quote-doc { padding: 16px; }
+  .qd-meta { text-align: left; }
+}
+@media print {
+  body.qt-printing * { visibility: hidden !important; }
+  body.qt-printing #quote-print, body.qt-printing #quote-print * { visibility: visible !important; }
+  body.qt-printing #quote-print { position: absolute; left: 0; top: 0; width: 100%; max-width: none; border: 0; border-radius: 0; padding: 0; margin: 0; overflow: visible; }
+  body.qt-printing .sidebar, body.qt-printing .nav-toggle, body.qt-printing .toast { display: none !important; }
+  body.qt-printing .main { margin: 0 !important; padding: 0 !important; }
+}
+/* Phones: product lines become stacked cards instead of a wide table. */
+@media (max-width: 640px) {
+  .qt-items thead { display: none; }
+  .qt-items, .qt-items tbody, .qt-items tr, .qt-items td { display: block; width: 100%; }
+  .qt-items tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .qt-items td { padding: 0; border: 0; }
+  .qt-items td:first-child { grid-column: 1 / -1; font-weight: 700; }
+  .qt-items td:first-child::before { content: "Line "; }
+  .qt-items td.qt-product { grid-column: 1 / -1; min-width: 0; }
+  .qt-items td.qt-num { grid-column: 1 / -1; text-align: left; font-weight: 600; }
+  .qt-items td.qt-num::before { content: "Amount: "; font-weight: 400; color: var(--muted); }
+  .qt-qty, .qt-price { width: 100%; }
+  .qt-items td[data-label]::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--muted); margin-bottom: 2px; }
+}

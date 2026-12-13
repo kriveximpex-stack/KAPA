@@ -1,0 +1,42 @@
+/* Shared dashboard components + mobile-first navigation. Extends admin.css (kept intact). */
+.nav-toggle { display: none; }
+.nav-group { margin: 14px 12px 4px; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #64748b; }
+#tabs button { min-height: 40px; }
+.btn { min-height: 40px; }
+.btn.sm { min-height: 32px; }
+.banner { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; }
+.publish-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.publish-status { margin: 0 0 12px; font-size: .88rem; color: var(--muted); min-height: 1.2em; }
+.publish-status.ok { color: var(--ok); } .publish-status.warn { color: #b45309; } .publish-status.err { color: var(--danger); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat strong { display: block; font-size: 1.6rem; line-height: 1.2; }
+.stat small { color: var(--muted); }
+.chip-status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; background: #e0e7ff; color: #3730a3; white-space: nowrap; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.preview-frame { width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.help { font-size: .85rem; color: var(--muted); margin: 4px 0 0; }
+.drag-handle { cursor: grab; user-select: none; padding: 0 6px; color: var(--muted); }
+tr.dragging, li.dragging { opacity: .4; }
+.field-error { color: var(--danger); font-size: .8rem; font-weight: 500; }
+
+@media (max-width: 800px) {
+  body { display: block; }
+  .nav-toggle { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 60; width: 100%; padding: 14px 18px; border: 0; background: #0b1220; color: #fff; font: inherit; font-weight: 600; min-height: 48px; cursor: pointer; }
+  .sidebar { position: fixed; inset: 48px 0 0 0; height: auto; width: 100%; z-index: 55; overflow-y: auto; transform: translateX(-100%); transition: transform .2s; }
+  body.nav-open .sidebar { transform: none; }
+  #tabs button { min-height: 44px; }
+  .btn { min-height: 44px; }
+  .btn.sm { min-height: 40px; }
+  .btn.sm { min-width: 40px; }
+  /* On/off switches: same-looking track, but a transparent border makes the tap area at least 40px tall. */
+  .switch { box-sizing: content-box; width: 44px; height: 26px; border: 7px solid transparent; background-clip: padding-box; margin: -7px; flex: none; }
+  .switch::after { width: 20px; height: 20px; }
+  .switch.on::after { left: 21px; }
+  .main input:not([type=checkbox]):not([type=radio]), .main select, .main textarea { font-size: 16px; }
+  .split { grid-template-columns: 1fr; }
+  .preview-frame { height: 520px; }
+  .toolbar { flex-direction: column; } .toolbar input { max-width: none; }
+  .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+  .field input, .field textarea, .field select, .toolbar input, .toolbar select { font-size: 16px; min-height: 44px; }
+}

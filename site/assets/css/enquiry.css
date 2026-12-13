@@ -1,0 +1,92 @@
+/* enquiry.css – enquiry drawer, dynamic form fields and CTN quantity stepper (uses theme variables from style.css). */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Drawer: the whole panel scrolls so long forms work on small phones; hidden drawers are not focusable. */
+.drawer { visibility: hidden; transition: opacity .25s, visibility 0s linear .3s; }
+.drawer.open { visibility: visible; transition: opacity .25s; }
+.drawer-panel { overflow-y: auto; overscroll-behavior: contain; }
+.drawer-head { position: sticky; top: 0; background: #fff; z-index: 2; }
+.drawer-close, .icon-btn.enq-remove { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; }
+.drawer-close:hover, .enq-remove:hover { background: var(--bg-alt); color: var(--ink); }
+.enquiry-items { flex: none; overflow: visible; }
+.drawer-form { max-height: none; overflow: visible; gap: 14px; }
+.drawer-subhead { margin: 0; font-size: 1.05rem; color: var(--ink); }
+.ef-note { margin: -8px 0 0; font-size: .85rem; color: var(--muted); }
+
+/* Product rows with CTN stepper */
+.enq-row { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 8px 10px; }
+.enq-info { min-width: 0; overflow-wrap: anywhere; }
+.qty-stepper { display: inline-flex; align-items: center; gap: 4px; }
+.qty-btn { width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; font-family: inherit; }
+.qty-btn:hover { border-color: var(--primary-600); color: var(--primary-600); }
+.enq-row .qty-stepper input { width: 4.6em; height: 44px; text-align: center; font-size: 1rem; padding: 6px 4px; }
+.qty-unit { font-size: .8rem; font-weight: 700; color: var(--muted); }
+
+/* Dynamic form fields */
+.enquiry-fields { display: grid; gap: 14px; }
+.ef-field { display: grid; gap: 4px; min-width: 0; }
+.ef-label { font-weight: 600; color: var(--ink); font-size: .92rem; }
+.ef-req { color: #b91c1c; }
+.ef-field input:not([type="checkbox"]), .ef-field select, .ef-field textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 1rem; background: #fff; color: var(--ink); }
+.ef-field textarea { resize: vertical; }
+.ef-field input:focus, .ef-field select:focus, .ef-field textarea:focus, .qty-stepper input:focus { outline: 2px solid var(--primary-600); outline-offset: 1px; border-color: var(--primary-600); }
+.ef-help { color: var(--muted); font-size: .82rem; }
+.ef-error { margin: 0; color: #b91c1c; font-size: .85rem; font-weight: 600; }
+.ef-field.has-error input, .ef-field.has-error select, .ef-field.has-error textarea { border-color: #b91c1c; }
+.ef-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.ef-check input { width: 24px; height: 24px; flex: none; accent-color: var(--primary-600); }
+.file-field { display: grid; gap: 4px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px; background: #fff; }
+.file-field-note { margin: 0; color: var(--muted); font-size: .85rem; }
+.enquiry-error-summary { border: 2px solid #b91c1c; background: #fef2f2; color: #7f1d1d; border-radius: 10px; padding: 10px 14px; }
+.enquiry-error-summary p { margin: 0 0 4px; font-weight: 700; }
+.enquiry-error-summary ul { margin: 0; padding-left: 18px; }
+.enquiry-error-summary a { color: #7f1d1d; text-decoration: underline; }
+.submission-status:empty { display: none; }
+.drawer-form .btn { min-height: 48px; }
+
+@media (max-width: 480px) {
+  .enq-row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .enq-info { grid-column: 1 / -1; }
+  .qty-stepper { grid-column: 1; }
+  .drawer-actions { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer.open, .drawer-panel { transition: none; }
+}
+
+/* File uploads (uploads.js) */
+.uf-widget { display: grid; gap: 8px; }
+.uf-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px; border-radius: 8px; background: var(--bg-alt); }
+.uf-drop.is-over { outline: 2px dashed var(--primary-600); outline-offset: 2px; }
+.uf-input { display: none; }
+.uf-pick { min-height: 44px; }
+.uf-pick:focus-visible, .uf-btn:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 2px; }
+.uf-or, .uf-hint, .uf-count { color: var(--muted); font-size: .85rem; margin: 0; }
+.uf-count:empty { display: none; }
+.uf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.uf-list:empty { display: none; }
+.uf-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; }
+.uf-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 6px; background: var(--bg-alt); font-size: .7rem; font-weight: 700; color: var(--muted); }
+.uf-meta { min-width: 0; display: grid; gap: 2px; }
+.uf-name { font-weight: 600; font-size: .9rem; overflow-wrap: anywhere; }
+.uf-state { font-size: .8rem; color: var(--muted); }
+.uf-meta progress { width: 100%; height: 6px; accent-color: var(--primary-600); }
+.uf-btn { min-width: 44px; min-height: 44px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; padding: 0 10px; }
+.uf-remove { font-size: 1.4rem; line-height: 1; padding: 0; }
+.uf-btn:hover { border-color: var(--primary-600); color: var(--primary-600); }
+.uf-item.is-error, .uf-item.is-failed-transfer { border-color: #b91c1c; background: #fef2f2; }
+.uf-item.is-error .uf-state, .uf-item.is-failed-transfer .uf-state { color: #b91c1c; font-weight: 600; }
+.uf-item.is-done .uf-state, .uf-item.is-sent .uf-state { color: #15803d; font-weight: 600; }
+.uf-retry-all { min-height: 48px; width: 100%; }
+.uf-retry-all[hidden], .uf-btn[hidden], .uf-widget [hidden] { display: none; }
+@media (max-width: 480px) {
+  .uf-item { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .uf-item .uf-retry { grid-column: 2 / 3; justify-self: start; }
+  .uf-pick { width: 100%; }
+  .uf-or { display: none; }
+}
+
+/* Phones: helper, hint and error text in the drawer stays at least 14px (tests/ux/layout.test.js). */
+@media (max-width: 860px) {
+  .enq-row small, .qty-unit, .ef-note, .ef-help, .ef-error, .file-field-note, .uf-or, .uf-hint, .uf-count, .uf-state, .submission-status { font-size: .875rem; }
+}

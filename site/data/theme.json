@@ -1,0 +1,17 @@
+{
+  "primaryColor": "#1e3a8a",
+  "secondaryColor": "#f59e0b",
+  "backgroundColor": "#ffffff",
+  "sectionAltBackground": "#f8fafc",
+  "textColor": "#334155",
+  "headingColor": "#0f172a",
+  "buttonColor": "#f59e0b",
+  "buttonTextColor": "#111827",
+  "headingFont": "segoe",
+  "bodyFont": "segoe",
+  "headerStyle": "light",
+  "footerStyle": "dark",
+  "cardStyle": "shadow",
+  "borderRadius": 14,
+  "logo": ""
+}
